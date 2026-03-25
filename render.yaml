@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: mychitmanager
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # You will paste your Neon connection string here
+      - key: NODE_ENV
+        value: production
